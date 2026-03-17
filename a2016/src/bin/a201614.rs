@@ -43,24 +43,22 @@ where
     loop {
         let hash = memoize(&hf, &mut hashes, salt, n);
         let chars = hash.chars().collect::<Vec<_>>();
-        for w in chars.windows(3) {
-            if let [c0, c1, c2] = w {
-                if c0 == c1 && c1 == c2 {
-                    let c5 = repeat(c0).take(5).collect::<String>();
-                    for n1 in (n + 1)..=(n + LOOKAHEAD) {
-                        let hash1 = memoize(&hf, &mut hashes, salt, n1);
-                        if hash1.contains(&c5) {
-                            count += 1;
+        for [c0, c1, c2] in chars.array_windows() {
+            if c0 == c1 && c1 == c2 {
+                let c5 = repeat(c0).take(5).collect::<String>();
+                for n1 in (n + 1)..=(n + LOOKAHEAD) {
+                    let hash1 = memoize(&hf, &mut hashes, salt, n1);
+                    if hash1.contains(&c5) {
+                        count += 1;
 
-                            if count >= 64 {
-                                return n;
-                            } else {
-                                break;
-                            }
+                        if count >= 64 {
+                            return n;
+                        } else {
+                            break;
                         }
                     }
-                    break;
                 }
+                break;
             }
         }
         n += 1;

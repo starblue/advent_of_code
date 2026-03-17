@@ -92,13 +92,11 @@ fn main() {
     let mut template = input.start.clone();
     for _ in 0..10 {
         let mut new_template = vec![template[0]];
-        for w in template.windows(2) {
-            if let &[e0, e1] = w {
-                if let Some(&e) = rules.get(&(e0, e1)) {
-                    new_template.push(e);
-                }
-                new_template.push(e1);
+        for &[e0, e1] in template.array_windows() {
+            if let Some(&e) = rules.get(&(e0, e1)) {
+                new_template.push(e);
             }
+            new_template.push(e1);
         }
         template = new_template;
     }
@@ -132,17 +130,15 @@ fn main() {
     *entry += 1;
 
     // Count elements in pairs
-    for w in input.start.windows(2) {
-        if let &[e0, e1] = w {
-            if rules.contains_key(&(e0, e1)) {
-                let entry = reactive_pair_counts.entry((e0, e1)).or_insert(0);
-                *entry += 1;
-            } else {
-                let entry = inert_counts.entry(e0).or_insert(0);
-                *entry += 1;
-                let entry = inert_counts.entry(e1).or_insert(0);
-                *entry += 1;
-            }
+    for &[e0, e1] in input.start.array_windows() {
+        if rules.contains_key(&(e0, e1)) {
+            let entry = reactive_pair_counts.entry((e0, e1)).or_insert(0);
+            *entry += 1;
+        } else {
+            let entry = inert_counts.entry(e0).or_insert(0);
+            *entry += 1;
+            let entry = inert_counts.entry(e1).or_insert(0);
+            *entry += 1;
         }
     }
     // Count last element as inert.

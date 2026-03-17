@@ -33,22 +33,13 @@ fn main() {
     //     println!("{}", n);
     // }
 
-    let result_a = input
-        .windows(2)
-        .filter(|w| matches!(w, &[a, b] if a < b))
-        .count();
+    let result_a = input.array_windows().filter(|[a, b]| a < b).count();
 
     let sums = input
-        .windows(3)
-        .filter_map(|w| match w {
-            &[a, b, c] => Some(a + b + c),
-            _ => None,
-        })
+        .array_windows()
+        .map(|[a, b, c]| a + b + c)
         .collect::<Vec<_>>();
-    let result_b = sums
-        .windows(2)
-        .filter(|w| matches!(w, &[a, b] if a < b))
-        .count();
+    let result_b = sums.array_windows().filter(|[a, b]| a < b).count();
 
     println!("a: {}", result_a);
     println!("b: {}", result_b);

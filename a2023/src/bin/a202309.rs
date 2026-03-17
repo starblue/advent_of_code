@@ -44,7 +44,12 @@ impl History {
         result
     }
     fn differences(&self) -> History {
-        History(self.0.windows(2).map(|w| w[1] - w[0]).collect::<Vec<_>>())
+        History(
+            self.0
+                .array_windows()
+                .map(|[n0, n1]| n1 - n0)
+                .collect::<Vec<_>>(),
+        )
     }
     fn all_zero(&self) -> bool {
         self.0.iter().all(|&n| n == 0)

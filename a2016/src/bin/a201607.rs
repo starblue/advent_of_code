@@ -14,25 +14,16 @@ use nom::IResult;
 
 fn contains_abba(s: &str) -> bool {
     let cs = s.chars().collect::<Vec<_>>();
-    cs.windows(4).any(|w| {
-        if let [c0, c1, c2, c3] = w {
-            c0 != c1 && c0 == c3 && c1 == c2
-        } else {
-            false
-        }
-    })
+    cs.array_windows()
+        .any(|[c0, c1, c2, c3]| c0 != c1 && c0 == c3 && c1 == c2)
 }
 
 fn insert_aba_matches(matches: &mut HashSet<(char, char)>, s: &str) {
     let cs = s.chars().collect::<Vec<_>>();
-    cs.windows(3)
-        .filter_map(|w| {
-            if let &[c0, c1, c2] = w {
-                if c0 != c1 && c0 == c2 {
-                    Some((c0, c1))
-                } else {
-                    None
-                }
+    cs.array_windows()
+        .filter_map(|&[c0, c1, c2]| {
+            if c0 != c1 && c0 == c2 {
+                Some((c0, c1))
             } else {
                 None
             }

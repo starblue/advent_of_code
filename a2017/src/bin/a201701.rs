@@ -18,19 +18,9 @@ fn main() {
     let first = digits[0];
     let last = digits[len - 1];
     let result_a = digits
-        .windows(2)
-        .chain(once(&[last, first][..]))
-        .filter_map(|w| {
-            if let &[d0, d1] = w {
-                if d0 == d1 {
-                    Some(d0)
-                } else {
-                    None
-                }
-            } else {
-                None
-            }
-        })
+        .array_windows()
+        .chain(once(&[last, first]))
+        .filter_map(|&[d0, d1]| if d0 == d1 { Some(d0) } else { None })
         .sum::<u32>();
 
     let half_len = len / 2;

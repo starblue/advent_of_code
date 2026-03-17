@@ -73,7 +73,7 @@ fn has_letter_pair_twice(s: &str) -> bool {
 
 fn cond_2_2(s: &str) -> bool {
     let cs = s.chars().collect::<Vec<_>>();
-    cs.windows(3).filter(|w| w[0] == w[2]).count() >= 1
+    cs.array_windows().filter(|[c0, _c1, c2]| c0 == c2).count() >= 1
 }
 
 fn is_nice_2(s: &str) -> bool {
