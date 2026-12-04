@@ -9,3 +9,6 @@ license = "MIT OR Apache-2.0"
 lowdim = "0.7.2"
 nom = "7.0.0"
 util = { version = "0.1.0", path = "../util" }
+
+[lints.clippy]
+redundant_closure = "allow"
